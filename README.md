@@ -115,7 +115,7 @@ erDiagram
         int simulated_date_offset_days
     }
     user_settings {
-        int user_id PK_FK
+        int user_id PK, FK
         int daily_xp_goal
         bool sound_enabled
         bool dark_mode

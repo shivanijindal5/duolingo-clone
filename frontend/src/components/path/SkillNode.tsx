@@ -2,22 +2,15 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Check,
-  Crown,
-  Lock,
-  Sparkles,
-  Star,
-  Trophy,
-} from "lucide-react";
+import { Check, Crown, Lock, Sparkles, Star, Trophy } from "lucide-react";
 import type { SkillNodeData } from "@/lib/types";
 import { Button3D } from "@/components/ui/Button3D";
 
 const ZIGZAG_OFFSETS = [
   "translate-x-0",
-  "-translate-x-10 sm:-translate-x-14",
+  "-translate-x-16 sm:-translate-x-24",
   "translate-x-0",
-  "translate-x-10 sm:translate-x-14",
+  "translate-x-16 sm:translate-x-24",
 ];
 
 export function SkillNode({
@@ -34,7 +27,7 @@ export function SkillNode({
 
   const offsetClass = ZIGZAG_OFFSETS[index % ZIGZAG_OFFSETS.length];
   const progressRatio = Math.min(1, skill.completed_lessons / Math.max(1, skill.total_levels));
-  const radius = 40;
+  const radius = 48;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - progressRatio);
 
@@ -48,8 +41,7 @@ export function SkillNode({
   };
 
   return (
-    <div className={`relative flex flex-col items-center my-5 ${offsetClass}`}>
-      {/* Bouncing START bubble for the active available skill */}
+    <div className={`relative flex flex-col items-center my-6 ${offsetClass}`}>
       {isAvailable && (
         <div className="mb-2 animate-bounce-subtle">
           <div className="px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#1B2B32] border-2 border-duo-gray dark:border-slate-600 shadow-sm text-xs font-black uppercase tracking-wider text-duo-green">
@@ -59,26 +51,25 @@ export function SkillNode({
         </div>
       )}
 
-      {/* Node + Progress Ring */}
       <div className="relative flex items-center justify-center">
-        <svg className="w-24 h-24 -rotate-90" viewBox="0 0 96 96">
+        <svg className="w-[112px] h-[112px] -rotate-90" viewBox="0 0 112 112">
           <circle
-            cx="48"
-            cy="48"
+            cx="56"
+            cy="56"
             r={radius}
             fill="none"
             stroke="currentColor"
-            strokeWidth="7"
+            strokeWidth="8"
             className="text-duo-gray dark:text-slate-700"
           />
           {progressRatio > 0 && (
             <circle
-              cx="48"
-              cy="48"
+              cx="56"
+              cy="56"
               r={radius}
               fill="none"
               stroke={isCompleted ? "#FFC800" : unitColor}
-              strokeWidth="7"
+              strokeWidth="8"
               strokeLinecap="round"
               strokeDasharray={circumference}
               strokeDashoffset={dashOffset}
@@ -91,27 +82,26 @@ export function SkillNode({
           onClick={handlePrimaryClick}
           disabled={isLocked}
           aria-label={skill.title}
-          className={`absolute w-[68px] h-[68px] rounded-full flex items-center justify-center border-b-4 transition-transform ${
+          className={`absolute w-20 h-20 rounded-full flex items-center justify-center border-b-8 transition-all duration-100 ${
             isLocked
               ? "bg-duo-gray dark:bg-slate-700 border-duo-grayDark dark:border-slate-800 text-duo-grayDark cursor-not-allowed"
               : isCompleted
-              ? "bg-duo-gold border-duo-goldDark text-amber-950 active:translate-y-[2px] active:border-b-2 cursor-pointer"
-              : "text-white border-black/25 active:translate-y-[2px] active:border-b-2 cursor-pointer"
+              ? "bg-duo-gold border-duo-goldDark text-amber-950 active:translate-y-[6px] active:border-b-2 cursor-pointer"
+              : "bg-duo-green border-duo-greenDark text-white active:translate-y-[6px] active:border-b-2 cursor-pointer"
           }`}
-          style={isAvailable ? { backgroundColor: unitColor } : undefined}
+          style={isAvailable ? { backgroundColor: unitColor, borderColor: "rgba(0,0,0,0.2)" } : undefined}
         >
           {isLocked ? (
-            <Lock className="h-7 w-7" />
+            <Lock className="h-8 w-8" />
           ) : skill.is_legendary ? (
-            <Trophy className="h-7 w-7" />
+            <Trophy className="h-8 w-8" />
           ) : isCompleted ? (
-            <Check className="h-8 w-8 stroke-[3]" />
+            <Check className="h-9 w-9 stroke-[3]" />
           ) : (
-            <Star className="h-7 w-7 fill-white" />
+            <Star className="h-8 w-8 fill-white" />
           )}
         </button>
 
-        {/* Crown / level badge */}
         {!isLocked && (
           <div className="absolute -bottom-1 -right-1 flex items-center gap-0.5 bg-white dark:bg-[#1B2B32] border-2 border-duo-gray dark:border-slate-700 rounded-full px-2 py-0.5 text-[11px] font-black shadow-sm">
             <Crown className="h-3.5 w-3.5 text-duo-gold fill-duo-gold" />
@@ -122,11 +112,10 @@ export function SkillNode({
         )}
       </div>
 
-      <p className="mt-2 text-sm font-extrabold text-duo-ink dark:text-slate-100 text-center">
+      <p className="mt-3 text-sm font-extrabold text-duo-ink dark:text-slate-100 text-center">
         {skill.title}
       </p>
 
-      {/* Lesson launch popover */}
       {menuOpen && skill.next_lesson_id && (
         <div className="mt-2 w-64 rounded-2xl border-2 border-duo-gray dark:border-slate-700 bg-white dark:bg-[#1B2B32] p-4 shadow-xl z-20 text-center">
           <p className="font-extrabold text-base">{skill.title}</p>
@@ -147,9 +136,7 @@ export function SkillNode({
                 size="sm"
                 variant="secondary"
                 fullWidth
-                onClick={() =>
-                  router.push(`/lesson/${skill.next_lesson_id}?mode=legendary`)
-                }
+                onClick={() => router.push(`/lesson/${skill.next_lesson_id}?mode=legendary`)}
               >
                 <Sparkles className="h-4 w-4" />
                 Legendary (+30 XP)

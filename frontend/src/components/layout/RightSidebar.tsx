@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CalendarClock, Flame, Target, Trophy } from "lucide-react";
+import { CalendarClock, CheckCircle2, Flame, Gem, Target, Trophy } from "lucide-react";
 import { useUserStore } from "@/store/userStore";
 import { api } from "@/lib/api";
-import type { LeaderboardData } from "@/lib/types";
+import type { LeaderboardData, Quest } from "@/lib/types";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Button3D } from "@/components/ui/Button3D";
 import { StatsRow } from "./StatsRow";
@@ -15,11 +15,20 @@ export function RightSidebar() {
   const fetchMe = useUserStore((s) => s.fetchMe);
   const pushToast = useUserStore((s) => s.pushToast);
   const [leaderboard, setLeaderboard] = useState<LeaderboardData | null>(null);
+  const [quests, setQuests] = useState<Quest[]>([]);
   const [advancing, setAdvancing] = useState(false);
+  const [claimingId, setClaimingId] = useState<string | null>(null);
 
   useEffect(() => {
     api.getLeaderboard().then(setLeaderboard).catch(() => null);
   }, [user?.total_xp]);
+
+  useEffect(() => {
+    api
+      .getQuests()
+      .then((r) => setQuests(r.quests))
+      .catch(() => setQuests([]));
+  }, [user?.daily_xp, user?.current_streak, user?.last_activity_date, user?.gems]);
 
   if (!user) return null;
 
@@ -33,6 +42,20 @@ export function RightSidebar() {
       pushToast("Date simulated (+1 day)", `Now on ${res.effective_today}`);
     } finally {
       setAdvancing(false);
+    }
+  };
+
+  const handleClaim = async (quest: Quest) => {
+    setClaimingId(quest.id);
+    try {
+      const res = await api.claimQuest(quest.id);
+      setQuests((prev) => prev.map((q) => (q.id === quest.id ? { ...q, claimed: true } : q)));
+      await fetchMe();
+      if (res.gems_awarded > 0) pushToast("Quest claimed!", `+${res.gems_awarded} gems`);
+    } catch (err) {
+      pushToast("Could not claim", err instanceof Error ? err.message : "Error");
+    } finally {
+      setClaimingId(null);
     }
   };
 
@@ -128,15 +151,54 @@ export function RightSidebar() {
       </div>
 
       <div className="rounded-2xl border-2 border-duo-gray dark:border-slate-700 p-4 bg-white dark:bg-[#1B2B32]">
-        <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center justify-between mb-3">
           <h3 className="font-extrabold text-base">Daily Quests</h3>
           <Link href="/quests" className="text-xs font-extrabold uppercase text-duo-blue">
             See all
           </Link>
         </div>
-        <p className="text-xs text-duo-muted dark:text-slate-300">
-          Complete 1 lesson today to keep your streak alive!
-        </p>
+        <div className="space-y-3">
+          {quests.slice(0, 2).map((quest) => {
+            const pct = Math.min(100, (quest.progress / Math.max(1, quest.target)) * 100);
+            return (
+              <div key={quest.id}>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <p className="text-xs font-extrabold truncate">{quest.title}</p>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-black text-duo-blue shrink-0">
+                    <Gem className="h-3 w-3 fill-duo-blue" />
+                    {quest.gem_reward}
+                  </span>
+                </div>
+                <ProgressBar
+                  value={pct}
+                  colorClass={quest.completed ? "bg-duo-green" : "bg-duo-gold"}
+                  heightClass="h-2.5"
+                />
+                <div className="mt-1.5 flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold text-duo-muted dark:text-slate-300">
+                    {Math.min(quest.progress, quest.target)}/{quest.target}
+                  </span>
+                  {quest.claimed ? (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-duo-greenDark dark:text-emerald-300">
+                      <CheckCircle2 className="h-3.5 w-3.5" /> Claimed
+                    </span>
+                  ) : quest.completed ? (
+                    <button
+                      onClick={() => handleClaim(quest)}
+                      disabled={claimingId === quest.id}
+                      className="text-[11px] font-extrabold uppercase text-duo-blue hover:underline disabled:opacity-50"
+                    >
+                      {claimingId === quest.id ? "..." : "Claim"}
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+            );
+          })}
+          {quests.length === 0 && (
+            <p className="text-xs text-duo-muted dark:text-slate-300">No quests loaded yet.</p>
+          )}
+        </div>
       </div>
     </aside>
   );

@@ -173,3 +173,26 @@ export interface DevAdvanceDayResponse {
   effective_today: string;
   current_streak: number;
 }
+
+export interface Quest {
+  id: string;
+  title: string;
+  description: string;
+  progress: number;
+  target: number;
+  completed: boolean;
+  claimed: boolean;
+  gem_reward: number;
+}
+
+export interface QuestsResponse {
+  effective_today: string;
+  quests: Quest[];
+}
+
+export interface QuestClaimResponse {
+  quest_id: string;
+  claimed: boolean;
+  gems_awarded: number;
+  total_gems: number;
+}

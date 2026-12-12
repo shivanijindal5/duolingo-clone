@@ -7,6 +7,8 @@ import type {
   LeaderboardData,
   LearningPath,
   LessonDetail,
+  QuestClaimResponse,
+  QuestsResponse,
   UserMe,
   UserSettings,
   UserStats,
@@ -81,6 +83,9 @@ export const api = {
     request<HeartsAction>("/hearts/practice", { method: "POST" }),
   getLeaderboard: () => request<LeaderboardData>("/leaderboard"),
   getAchievements: () => request<Achievement[]>("/achievements"),
+  getQuests: () => request<QuestsResponse>("/quests"),
+  claimQuest: (questId: string) =>
+    request<QuestClaimResponse>(`/quests/${questId}/claim`, { method: "POST" }),
   updateSettings: (patch: Partial<UserSettings>) =>
     request<UserSettings>("/settings", {
       method: "PATCH",

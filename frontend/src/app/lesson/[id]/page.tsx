@@ -278,29 +278,32 @@ export default function LessonPlayerPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-[#131F24]">
       {/* Top Bar */}
-      <header className="max-w-3xl w-full mx-auto px-4 pt-6 pb-3 flex items-center gap-4">
+      <header className="max-w-4xl w-full mx-auto px-4 pt-6 pb-3 flex items-center gap-4">
         <button
           onClick={() => setQuitOpen(true)}
           aria-label="Quit lesson"
           className="text-duo-muted hover:text-duo-ink dark:hover:text-white p-1"
         >
-          <X className="h-6 w-6" />
+          <X className="h-7 w-7" />
         </button>
 
-        <ProgressBar
-          value={progressPct}
-          colorClass={isLegendary ? "bg-duo-purple" : "bg-duo-green"}
-        />
+        <div className="flex-1">
+          <ProgressBar
+            value={progressPct}
+            colorClass={isLegendary ? "bg-duo-purple" : "bg-duo-green"}
+            heightClass="h-4"
+          />
+        </div>
 
         {isLegendary ? (
           <div className="flex items-center gap-1.5 font-black text-duo-purpleDark shrink-0">
-            <Timer className="h-5 w-5" />
+            <Timer className="h-6 w-6" />
             <span>{secondsLeft}s</span>
           </div>
         ) : (
           <div className="flex items-center gap-1.5 font-black text-duo-red shrink-0">
-            <Heart className="h-6 w-6 fill-duo-red" />
-            <span>{user?.hearts ?? 5}</span>
+            <Heart className="h-7 w-7 fill-duo-red" />
+            <span className="text-base">{user?.hearts ?? 5}</span>
           </div>
         )}
       </header>

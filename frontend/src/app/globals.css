@@ -11,3 +11,18 @@
     @apply bg-white text-duo-ink antialiased dark:bg-[#131F24] dark:text-slate-100;
   }
 }
+
+@keyframes slide-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.2s ease-out;
+}

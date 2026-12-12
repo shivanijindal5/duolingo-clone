@@ -20,8 +20,8 @@ export function ProgressBar({
         className={`h-full ${colorClass} rounded-full transition-all duration-300 ease-out relative`}
         style={{ width: `${clamped}%` }}
       >
-        {clamped > 6 && (
-          <div className="absolute top-1 left-2 right-2 h-1 bg-white/30 rounded-full" />
+        {clamped > 4 && (
+          <div className="absolute top-1 left-2 right-2 h-[35%] bg-white/30 rounded-full" />
         )}
       </div>
     </div>

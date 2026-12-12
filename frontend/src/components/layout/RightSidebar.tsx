@@ -40,7 +40,6 @@ export function RightSidebar() {
     <aside className="hidden lg:flex flex-col gap-5 w-80 shrink-0 py-6 pr-4">
       <StatsRow />
 
-      {/* Daily Goal Card */}
       <div className="rounded-2xl border-2 border-duo-gray dark:border-slate-700 p-4 bg-white dark:bg-[#1B2B32]">
         <div className="flex items-center justify-between mb-2">
           <h3 className="font-extrabold text-base flex items-center gap-2">
@@ -57,7 +56,28 @@ export function RightSidebar() {
         </p>
       </div>
 
-      {/* Leaderboard Preview */}
+      <div className="rounded-2xl border-2 border-duo-gray dark:border-slate-700 p-4 bg-white dark:bg-[#1B2B32]">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h3 className="font-extrabold text-base text-duo-purpleDark dark:text-purple-300">
+              Try Super for free
+            </h3>
+            <p className="text-xs text-duo-muted dark:text-slate-300 mt-1">
+              No ads, personalized practice, and unlimited hearts.
+            </p>
+            <button
+              onClick={() => pushToast("Super Duolingo", "Coming soon")}
+              className="mt-3 text-xs font-extrabold uppercase tracking-wide text-duo-blue hover:underline"
+            >
+              Try 2 weeks free
+            </button>
+          </div>
+          <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center text-white font-black text-xl shrink-0">
+            ★
+          </div>
+        </div>
+      </div>
+
       <div className="rounded-2xl border-2 border-duo-gray dark:border-slate-700 p-4 bg-white dark:bg-[#1B2B32]">
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-extrabold text-base flex items-center gap-2">
@@ -87,7 +107,6 @@ export function RightSidebar() {
         </div>
       </div>
 
-      {/* Streak + Dev Simulation Card */}
       <div className="rounded-2xl border-2 border-duo-gray dark:border-slate-700 p-4 bg-white dark:bg-[#1B2B32]">
         <div className="flex items-center gap-2 mb-1">
           <Flame className="h-5 w-5 text-amber-500 fill-amber-500" />
@@ -108,7 +127,6 @@ export function RightSidebar() {
         </Button3D>
       </div>
 
-      {/* Daily Quests Placeholder */}
       <div className="rounded-2xl border-2 border-duo-gray dark:border-slate-700 p-4 bg-white dark:bg-[#1B2B32]">
         <div className="flex items-center justify-between mb-2">
           <h3 className="font-extrabold text-base">Daily Quests</h3>

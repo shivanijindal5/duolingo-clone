@@ -37,7 +37,7 @@ export function RightSidebar() {
   };
 
   return (
-    <aside className="hidden lg:flex flex-col gap-5 w-80 shrink-0 py-6 pr-4">
+    <aside className="hidden lg:flex flex-col gap-5 w-80 min-w-0 shrink-0 py-6 pr-4">
       <StatsRow />
 
       <div className="rounded-2xl border-2 border-duo-gray dark:border-slate-700 p-4 bg-white dark:bg-[#1B2B32]">

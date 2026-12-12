@@ -62,50 +62,50 @@ export function StatsRow() {
   };
 
   return (
-    <div className="flex items-center justify-between gap-2 relative">
-      <div className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl border-2 border-duo-gray dark:border-slate-700 font-extrabold text-sm">
-        <span className="text-lg" role="img" aria-label="Spanish">
+    <div className="flex items-center justify-between gap-1 relative min-w-0">
+      <div className="flex items-center gap-1 px-2 py-1.5 rounded-xl border-2 border-duo-gray dark:border-slate-700 font-extrabold text-sm shrink-0">
+        <span className="text-lg leading-none" role="img" aria-label="Spanish">
           🇪🇸
         </span>
       </div>
 
-      <div className="flex items-center gap-1 sm:gap-2">
+      <div className="flex items-center gap-0.5 min-w-0">
         <button
           onClick={() => setOpenPopover(openPopover === "streak" ? null : "streak")}
-          className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-extrabold text-amber-500"
+          className="flex items-center gap-1 px-1.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-extrabold text-amber-500"
         >
           <Flame className="h-5 w-5 fill-amber-500" />
-          <span>{user.current_streak}</span>
+          <span className="text-sm">{user.current_streak}</span>
         </button>
 
         <div
-          className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl font-extrabold text-duo-blue"
+          className="flex items-center gap-1 px-1.5 py-1.5 rounded-xl font-extrabold text-duo-blue"
           title="Total XP"
         >
           <Zap className="h-5 w-5 fill-duo-blue" />
-          <span>{user.total_xp}</span>
+          <span className="text-sm">{user.total_xp}</span>
         </div>
 
         <button
           onClick={() => setOpenPopover(openPopover === "gems" ? null : "gems")}
-          className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-extrabold text-duo-blue"
+          className="flex items-center gap-1 px-1.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-extrabold text-duo-blue"
         >
           <Gem className="h-5 w-5 fill-duo-blue" />
-          <span>{user.gems}</span>
+          <span className="text-sm">{user.gems}</span>
         </button>
 
         <button
           onClick={() => setOpenPopover(openPopover === "hearts" ? null : "hearts")}
-          className="flex items-center gap-1.5 px-2 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-extrabold text-duo-red"
+          className="flex items-center gap-1 px-1.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-extrabold text-duo-red"
         >
           <Heart className="h-5 w-5 fill-duo-red" />
-          <span>{user.hearts}</span>
+          <span className="text-sm">{user.hearts}</span>
         </button>
 
         <button
           onClick={() => updateSettings({ sound_enabled: !user.settings.sound_enabled })}
           aria-label="Toggle sound"
-          className="p-2 rounded-xl text-duo-muted hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="p-1.5 rounded-xl text-duo-muted hover:bg-slate-100 dark:hover:bg-slate-800"
         >
           {user.settings.sound_enabled ? (
             <Volume2 className="h-5 w-5" />
@@ -117,7 +117,7 @@ export function StatsRow() {
         <button
           onClick={() => updateSettings({ dark_mode: !user.settings.dark_mode })}
           aria-label="Toggle dark mode"
-          className="p-2 rounded-xl text-duo-muted hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="p-1.5 rounded-xl text-duo-muted hover:bg-slate-100 dark:hover:bg-slate-800"
         >
           {user.settings.dark_mode ? (
             <Sun className="h-5 w-5 text-duo-gold" />

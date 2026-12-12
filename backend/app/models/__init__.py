@@ -10,6 +10,7 @@ from app.models.gamification import (
     LeagueMembership,
     Achievement,
     UserAchievement,
+    UserQuestClaim,
 )
 
 __all__ = [
@@ -30,4 +31,5 @@ __all__ = [
     "LeagueMembership",
     "Achievement",
     "UserAchievement",
+    "UserQuestClaim",
 ]

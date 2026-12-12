@@ -46,3 +46,26 @@ class DevAdvanceDayOut(BaseModel):
     simulated_date_offset_days: int
     effective_today: date
     current_streak: int
+
+
+class QuestOut(BaseModel):
+    id: str
+    title: str
+    description: str
+    progress: int
+    target: int
+    completed: bool
+    claimed: bool
+    gem_reward: int
+
+
+class QuestsResponseOut(BaseModel):
+    effective_today: date
+    quests: list[QuestOut]
+
+
+class QuestClaimOut(BaseModel):
+    quest_id: str
+    claimed: bool
+    gems_awarded: int
+    total_gems: int

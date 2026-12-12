@@ -8,6 +8,7 @@ from app.models.gamification import (
     LeagueMembership,
     UserAchievement,
     UserLessonCompletion,
+    UserQuestClaim,
     UserSkillProgress,
     XpEvent,
 )
@@ -121,3 +122,81 @@ def get_all_achievements(db: Session) -> list[Achievement]:
 def get_user_achievements_map(db: Session, user_id: int) -> dict[int, UserAchievement]:
     rows = db.query(UserAchievement).filter(UserAchievement.user_id == user_id).all()
     return {row.achievement_id: row for row in rows}
+
+
+def get_daily_activity_map_for_range(
+    db: Session, user_id: int, start_date: date, end_date: date
+) -> dict[date, DailyActivity]:
+    rows = (
+        db.query(DailyActivity)
+        .filter(
+            DailyActivity.user_id == user_id,
+            DailyActivity.activity_date >= start_date,
+            DailyActivity.activity_date <= end_date,
+        )
+        .all()
+    )
+    return {row.activity_date: row for row in rows}
+
+
+def _completion_matches_date(completed_at, activity_date: date) -> bool:
+    if completed_at.tzinfo is None:
+        # SQLite may drop tzinfo; treat naive as UTC and also allow raw date.
+        from datetime import timezone
+
+        as_utc = completed_at.replace(tzinfo=timezone.utc)
+        return (
+            completed_at.date() == activity_date
+            or as_utc.date() == activity_date
+            or as_utc.astimezone().date() == activity_date
+        )
+    return completed_at.date() == activity_date or completed_at.astimezone().date() == activity_date
+
+
+def count_completions_on_date(db: Session, user_id: int, activity_date: date) -> int:
+    rows = db.query(UserLessonCompletion).filter(UserLessonCompletion.user_id == user_id).all()
+    return sum(1 for r in rows if _completion_matches_date(r.completed_at, activity_date))
+
+
+def has_perfect_completion_on_date(db: Session, user_id: int, activity_date: date) -> bool:
+    rows = (
+        db.query(UserLessonCompletion)
+        .filter(UserLessonCompletion.user_id == user_id, UserLessonCompletion.accuracy >= 100.0)
+        .all()
+    )
+    return any(_completion_matches_date(r.completed_at, activity_date) for r in rows)
+
+
+def get_quest_claims_for_date(db: Session, user_id: int, claim_date: date) -> dict[str, UserQuestClaim]:
+    rows = (
+        db.query(UserQuestClaim)
+        .filter(UserQuestClaim.user_id == user_id, UserQuestClaim.claim_date == claim_date)
+        .all()
+    )
+    return {row.quest_key: row for row in rows}
+
+
+def get_quest_claim(db: Session, user_id: int, quest_key: str, claim_date: date) -> UserQuestClaim | None:
+    return (
+        db.query(UserQuestClaim)
+        .filter(
+            UserQuestClaim.user_id == user_id,
+            UserQuestClaim.quest_key == quest_key,
+            UserQuestClaim.claim_date == claim_date,
+        )
+        .first()
+    )
+
+
+def create_quest_claim(
+    db: Session, user_id: int, quest_key: str, claim_date: date, gems_awarded: int
+) -> UserQuestClaim:
+    row = UserQuestClaim(
+        user_id=user_id,
+        quest_key=quest_key,
+        claim_date=claim_date,
+        gems_awarded=gems_awarded,
+    )
+    db.add(row)
+    db.flush()
+    return row

@@ -127,3 +127,55 @@ def test_api_xp_and_skill_unlock_flow(tmp_path):
         assert skill3["state"] == "available"
     finally:
         app.dependency_overrides.clear()
+
+
+def test_quest_claim_only_once(tmp_path):
+    db_file = tmp_path / "test_quests.db"
+    engine = create_engine(f"sqlite:///{db_file}", connect_args={"check_same_thread": False})
+    TestingSession = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+    Base.metadata.create_all(bind=engine)
+
+    with TestingSession() as db:
+        seed_database(db)
+
+    def override_get_db():
+        db = TestingSession()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    app.dependency_overrides[get_db] = override_get_db
+    try:
+        client = TestClient(app)
+        path = client.get("/api/v1/path").json()
+        lesson_id = path["units"][0]["skills"][1]["next_lesson_id"]
+
+        complete = client.post(
+            f"/api/v1/lessons/{lesson_id}/complete",
+            json={"accuracy": 100.0, "time_seconds": 40, "is_legendary": False},
+        )
+        assert complete.status_code == 200
+
+        quests = client.get("/api/v1/quests").json()
+        target = next(q for q in quests["quests"] if q["id"] == "complete_lesson")
+        assert target["completed"] is True
+        assert target["claimed"] is False
+
+        claim1 = client.post("/api/v1/quests/complete_lesson/claim")
+        assert claim1.status_code == 200
+        body1 = claim1.json()
+        assert body1["gems_awarded"] == 10
+        gems_after_first = body1["total_gems"]
+
+        claim2 = client.post("/api/v1/quests/complete_lesson/claim")
+        assert claim2.status_code == 200
+        body2 = claim2.json()
+        assert body2["gems_awarded"] == 0
+        assert body2["total_gems"] == gems_after_first
+
+        quests_after = client.get("/api/v1/quests").json()
+        target_after = next(q for q in quests_after["quests"] if q["id"] == "complete_lesson")
+        assert target_after["claimed"] is True
+    finally:
+        app.dependency_overrides.clear()

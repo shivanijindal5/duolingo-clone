@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.routers import dev, gamification, hearts, lessons, path, user
+from app.routers import dev, gamification, hearts, lessons, path, quests, user
 from app.seed import init_db_and_seed
 
 
@@ -35,6 +35,7 @@ app.include_router(lessons.router, prefix=API_PREFIX)
 app.include_router(user.router, prefix=API_PREFIX)
 app.include_router(hearts.router, prefix=API_PREFIX)
 app.include_router(gamification.router, prefix=API_PREFIX)
+app.include_router(quests.router, prefix=API_PREFIX)
 app.include_router(dev.router, prefix=API_PREFIX)
 
 

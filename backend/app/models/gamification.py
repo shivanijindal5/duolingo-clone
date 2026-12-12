@@ -109,3 +109,17 @@ class UserAchievement(Base):
     )
 
     achievement: Mapped["Achievement"] = relationship("Achievement")
+
+
+class UserQuestClaim(Base):
+    __tablename__ = "user_quest_claims"
+    __table_args__ = (UniqueConstraint("user_id", "quest_key", "claim_date", name="uq_user_quest_claim_day"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    quest_key: Mapped[str] = mapped_column(String(50), nullable=False)
+    claim_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
+    gems_awarded: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    claimed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False
+    )

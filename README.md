@@ -9,6 +9,20 @@ A pixel-faithful, functional clone of the Duolingo web application built with **
 
 > **Note**: The backend runs on Render's free tier and may take up to a minute to wake up on first load. The SQLite database is ephemeral on free hosting and re-seeds automatically on restart.
 
+## Screenshots
+
+![Learning path](docs/path.png)
+*Learning path with unit banners, progress rings, and locked/unlocked skills.*
+
+![Lesson exercise](docs/lesson.png)
+*Lesson player with progress bar, hearts, and interactive exercise feedback.*
+
+![Profile](docs/profile.png)
+*Profile page showing stats, streak calendar, and achievements.*
+
+![Leaderboard](docs/leaderboard.png)
+*Weekly leaderboard with league rankings and promotion/demotion zones.*
+
 ## Features
 - Learning path with lock/unlock states and progress rings
 - 5 exercise types (multiple choice, word bank, match pairs, fill blank, type answer)

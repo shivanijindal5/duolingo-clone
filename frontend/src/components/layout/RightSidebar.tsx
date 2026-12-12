@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import type { LeaderboardData } from "@/lib/types";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Button3D } from "@/components/ui/Button3D";
+import { StatsRow } from "./StatsRow";
 
 export function RightSidebar() {
   const user = useUserStore((s) => s.user);
@@ -37,6 +38,8 @@ export function RightSidebar() {
 
   return (
     <aside className="hidden lg:flex flex-col gap-5 w-80 shrink-0 py-6 pr-4">
+      <StatsRow />
+
       {/* Daily Goal Card */}
       <div className="rounded-2xl border-2 border-duo-gray dark:border-slate-700 p-4 bg-white dark:bg-[#1B2B32]">
         <div className="flex items-center justify-between mb-2">

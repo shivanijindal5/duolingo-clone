@@ -328,7 +328,7 @@ def seed_database(db: Session) -> None:
     db.add(UserSettings(user_id=learner.id, daily_xp_goal=20, sound_enabled=True, dark_mode=False))
     db.add(UserAchievement(user_id=learner.id, achievement_id=achievements[0].id))
 
-    for offset, xp in [(4, 20), (3, 35), (2, 15), (1, 30)]:
+    for offset, xp in [(2, 35), (1, 30)]:
         db.add(DailyActivity(user_id=learner.id, activity_date=today - timedelta(days=offset), xp_earned=xp))
 
     peers = [

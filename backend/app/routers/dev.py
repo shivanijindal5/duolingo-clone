@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.database import Base, engine
+from app.database import Base, SessionLocal, engine
 from app.dependencies import get_current_user, get_db
 from app.models.user import User
 from app.schemas.gamification import DevAdvanceDayIn, DevAdvanceDayOut
@@ -29,9 +29,12 @@ def advance_day(
 
 
 @router.post("/reset")
-def reset_database(db: Session = Depends(get_db)):
-    db.close()
+def reset_database():
     Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
-    seed_database(db)
+    db = SessionLocal()
+    try:
+        seed_database(db)
+    finally:
+        db.close()
     return {"status": "reset_complete"}

@@ -81,18 +81,156 @@ Set `NEXT_PUBLIC_API_URL` in `.env.local` (e.g. `http://localhost:8000/api/v1` f
 erDiagram
     users ||--|| user_settings : has
     users ||--o{ user_course_progress : tracks
-    users ||--o{ user_skill_progress : unlocks
-    users ||--o{ user_lesson_completions : logs
+    users ||--o{ user_skill_progress : tracks
+    users ||--o{ user_lesson_completions : completes
     users ||--o{ xp_events : earns
     users ||--o{ daily_activity : records
     users ||--o{ league_memberships : joins
     users ||--o{ user_achievements : unlocks
+    users ||--o{ user_quest_claims : claims
+
     courses ||--o{ units : contains
+    courses ||--o{ user_course_progress : enrolls
     units ||--o{ skills : contains
     skills ||--o{ lessons : contains
+    skills ||--o{ user_skill_progress : progresses
     lessons ||--o{ exercises : contains
+    lessons ||--o{ user_lesson_completions : logs
+
     leagues ||--o{ league_memberships : ranks
     achievements ||--o{ user_achievements : awards
+
+    users {
+        int id PK
+        string username
+        string display_name
+        int total_xp
+        int gems
+        int current_streak
+        int longest_streak
+        date last_activity_date
+        int hearts
+        int max_hearts
+        datetime last_heart_lost_at
+        int simulated_date_offset_days
+    }
+    user_settings {
+        int user_id PK_FK
+        int daily_xp_goal
+        bool sound_enabled
+        bool dark_mode
+    }
+    courses {
+        int id PK
+        string slug
+        string title
+        string source_language
+        string target_language
+    }
+    units {
+        int id PK
+        int course_id FK
+        int order_index
+        string title
+        string description
+        string color_hex
+    }
+    skills {
+        int id PK
+        int unit_id FK
+        int order_index
+        string title
+        string icon_name
+        int total_levels
+    }
+    lessons {
+        int id PK
+        int skill_id FK
+        int order_index
+        string title
+        int xp_reward
+    }
+    exercises {
+        int id PK
+        int lesson_id FK
+        int order_index
+        string type
+        string prompt
+        string correct_answer
+        string payload_json
+        string audio_text
+    }
+    user_course_progress {
+        int id PK
+        int user_id FK
+        int course_id FK
+        bool is_active
+    }
+    user_skill_progress {
+        int id PK
+        int user_id FK
+        int skill_id FK
+        int completed_lessons
+        bool is_unlocked
+        bool is_legendary
+    }
+    user_lesson_completions {
+        int id PK
+        int user_id FK
+        int lesson_id FK
+        int xp_earned
+        float accuracy
+        int time_seconds
+        bool is_legendary
+        datetime completed_at
+    }
+    xp_events {
+        int id PK
+        int user_id FK
+        int amount
+        string source
+        datetime created_at
+    }
+    daily_activity {
+        int id PK
+        int user_id FK
+        date activity_date
+        int xp_earned
+    }
+    leagues {
+        int id PK
+        string name
+        int tier_order
+    }
+    league_memberships {
+        int id PK
+        int user_id FK
+        int league_id FK
+        int weekly_xp
+        date week_start
+    }
+    achievements {
+        int id PK
+        string key
+        string title
+        string description
+        string icon
+        int threshold
+    }
+    user_achievements {
+        int id PK
+        int user_id FK
+        int achievement_id FK
+        datetime unlocked_at
+    }
+    user_quest_claims {
+        int id PK
+        int user_id FK
+        string quest_key
+        date claim_date
+        int gems_awarded
+        datetime claimed_at
+    }
 ```
 
 ---
@@ -113,10 +251,35 @@ erDiagram
 | `POST` | `/api/v1/hearts/practice` | Earn +1 heart from quick practice |
 | `GET` | `/api/v1/leaderboard` | Weekly league standings with promotion/demotion zones |
 | `GET` | `/api/v1/achievements` | All achievements and unlock status |
+| `GET` | `/api/v1/quests` | Today's daily quests with progress, targets, and claim status |
+| `POST` | `/api/v1/quests/{id}/claim` | Claim a completed quest's gem reward (once per day) |
 | `POST` | `/api/v1/dev/advance-day` | Shift simulated date offset to test streak increment/reset |
 | `POST` | `/api/v1/dev/reset` | Reset and re-seed the SQLite database |
 
 ---
+
+## Running tests
+```bash
+cd backend
+pytest -v
+```
+
+## Environment variables
+
+### Backend (`backend/.env.example`)
+
+| Variable | Description |
+| :--- | :--- |
+| `DATABASE_URL` | SQLAlchemy database URL (default local SQLite file `sqlite:///./duolingo.db`). |
+| `CORS_ORIGINS` | Comma-separated allowed frontend origins for CORS. |
+| `HEART_REGEN_MINUTES` | Minutes required to regenerate one heart. |
+| `HEART_REFILL_COST_GEMS` | Gem cost to refill hearts to max. |
+
+### Frontend (`frontend/.env.example`)
+
+| Variable | Description |
+| :--- | :--- |
+| `NEXT_PUBLIC_API_URL` | Base URL for the backend API (e.g. `http://localhost:8000/api/v1`). |
 
 ## Assumptions & Deployment Notes
 - **Authentication**: Assumes a default seeded learner (`alex_rivera`), while supporting `X-User-Id` header injection so multi-user auth can be added without schema changes.

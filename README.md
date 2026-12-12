@@ -3,9 +3,9 @@
 A pixel-faithful, functional clone of the Duolingo web application built with **Next.js (App Router, TypeScript, Tailwind CSS)** and **Python FastAPI + SQLAlchemy + SQLite**.
 
 ## Live Demo
-- **Frontend (Vercel)**: `https://<your-frontend>.vercel.app`
-- **Backend API (Render)**: `https://<your-backend>.onrender.com/docs`
-- **GitHub Repository**: `https://github.com/<your-username>/duolingo-clone`
+- **Frontend**: https://duolingo-clone-shivani-b518.vercel.app
+- **Backend**: https://duolingo-clone-l1z8.onrender.com (API docs: https://duolingo-clone-l1z8.onrender.com/docs)
+- **Repo**: https://github.com/shivanijindal5/duolingo-clone
 
 > **Note**: The backend runs on Render's free tier and may take up to a minute to wake up on first load. The SQLite database is ephemeral on free hosting and re-seeds automatically on restart.
 

@@ -9,6 +9,26 @@ A pixel-faithful, functional clone of the Duolingo web application built with **
 
 > **Note**: The backend runs on Render's free tier and may take up to a minute to wake up on first load. The SQLite database is ephemeral on free hosting and re-seeds automatically on restart.
 
+## Features
+- Learning path with lock/unlock states and progress rings
+- 5 exercise types (multiple choice, word bank, match pairs, fill blank, type answer)
+- Hearts system with regeneration and gem refill
+- XP rewards and daily progress tracking
+- Streak tracking with date simulation (dev tools)
+- Daily goal with configurable target
+- Leaderboard league standings
+- Profile with stats and activity calendar
+- Functional daily quests with gem-claim rewards
+- Interactive shop/practice actions (heart refill/practice)
+
+### Bonus features implemented
+- Text-to-speech for exercise prompts/answers
+- Achievements/badges
+- Ranked leaderboard against seeded users
+- Legendary challenge mode
+- Dark mode
+- Responsive design (desktop + mobile navigation)
+
 ## Tech Stack
 - **Frontend (`/frontend`)**: Next.js 15 (App Router), TypeScript, Tailwind CSS, Zustand, Lucide Icons, Canvas Confetti, Web Speech API
 - **Backend (`/backend`)**: Python 3.10+, FastAPI, SQLAlchemy 2.0, Pydantic v2, SQLite
@@ -103,3 +123,8 @@ erDiagram
 - **Ephemeral SQLite**: On Render/Railway, container disks may reset on redeploy; `app/main.py` runs `init_db_and_seed()` on startup idempotently so the app is always immediately usable.
 - **Frontend (Vercel)**: Deploy `/frontend` with `NEXT_PUBLIC_API_URL` pointing to your deployed backend `/api/v1` URL.
 - **Backend (Render/Railway)**: Deploy `/backend` using `backend/Dockerfile` and set `CORS_ORIGINS` to your Vercel frontend origin.
+
+## Known limitations
+- Render free tier can cold-start (first request may take up to ~1 minute).
+- SQLite storage is ephemeral on free hosting and is re-seeded on restart.
+- Super/Friends/Speaking/More Languages are placeholder “coming soon” pages/features.

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
+import "@fontsource/nunito/600.css";
+import "@fontsource/nunito/700.css";
+import "@fontsource/nunito/800.css";
+import "@fontsource/nunito/900.css";
 import "./globals.css";
-
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["600", "700", "800", "900"],
-  variable: "--font-nunito",
-});
 
 export const metadata: Metadata = {
   title: "Duolingual — Learn Spanish",
@@ -19,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={nunito.variable}>
+    <html lang="en">
       <body className="font-sans">{children}</body>
     </html>
   );

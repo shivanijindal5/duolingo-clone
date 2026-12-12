@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-nunito: "Nunito", ui-rounded, system-ui, sans-serif;
+}
+
 @layer base {
   body {
     @apply bg-white text-duo-ink antialiased dark:bg-[#131F24] dark:text-slate-100;
